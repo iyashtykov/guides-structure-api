@@ -22,8 +22,10 @@
     if (guides.isEditorOpen()) {
       return
     }
-    // While the guide is in preview, openEditor() shows the editor only for a moment.
-    if ((await guides.getGuidesPageInfo()).name) {
+    // In preview openEditor() is not reliable: the editor can close at once or open next to the preview.
+    // getGuidesPageInfo() may not answer while the preview is loading, so do not wait for it forever.
+    const page = await Promise.race([guides.getGuidesPageInfo(), sleep(2000)])
+    if (!page || page.name) {
       throw new Error('the guide is in preview, press Edit in the guide and try again')
     }
     guides.openEditor()

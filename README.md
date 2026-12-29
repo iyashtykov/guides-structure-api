@@ -25,8 +25,8 @@ To see the page actions work, press **Preview** in the guide editor.
 
 ## Install
 
-1. Organization → Extensions → Add extension → `https://github.com/iyashtykov/guides-structure-api`, then activate it with the plug icon.
-2. Course → Overview → assignment Settings → Virtual Coach: turn on **Guides structure API**, save. To turn it on for the whole course use Course → Extensions.
+1. Organization → Extensions → Add extension → `https://github.com/iyashtykov/guides-structure-api`, then activate it with the plug icon and confirm with **Yes**.
+2. Publish the assignment: only published ones are in the course Overview. Then Course → Overview → assignment Settings → Virtual Coach: turn on **Guides structure API**, save. To turn it on for the whole course, without publishing, use Course → Extensions.
 3. Open the assignment for editing (course → Edit Assignments) and reload the page if it was open.
 
 After a change in `index.js` or `metadata.json` create a new GitHub release, then press **Check for Updates** in the organization extensions.
@@ -44,7 +44,7 @@ To try your changes without a release, use [development mode](https://docs.codio
 Checked on 2026-12-29.
 
 - **The editor must be open:** `add`, `update` and `delete` throw `guides editor should be opened`. `getStructure` and `get` also work in preview.
-- **Opening the editor:** `guides.openEditor()` returns before the editor is ready, wait for `isEditorOpen()`. While the guide is in preview the editor closes again at once: press **Edit** in the guide instead.
+- **Opening the editor:** `guides.openEditor()` returns before the editor is ready, wait for `isEditorOpen()`. While the guide is in preview it is not reliable (the editor can close at once or open next to the preview): press **Edit** in the guide instead.
 - **New project:** `getStructure` throws `metadata not found` until the guide is opened for the first time.
 - **Layout:** `add` with `content` needs `layout` too.
 - **Parents:** a chapter has no parent, a section can be only in a chapter, a page can be in a chapter or a section.
